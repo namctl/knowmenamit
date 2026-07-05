@@ -1,0 +1,67 @@
+/* standalone runbook pages — shares the site's token system */
+@font-face {
+  font-family: 'Archivo Var';
+  src: url('/fonts/archivo-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 62.5% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono Var';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --void: #0a0e1a; --panel: #0e1422; --grid: #1e293b;
+  --phosphor: #ffb454; --telemetry: #4fd6e3;
+  --text: #c9d4e3; --text-dim: #7d8aa0;
+  --ok: #3fb68b; --crit: #f2617a;
+  --mono: 'JetBrains Mono Var', ui-monospace, Menlo, monospace;
+  --display: 'Archivo Var', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--void); color: var(--text); font-family: var(--display); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: var(--telemetry); text-underline-offset: 3px; }
+a:hover { color: var(--phosphor); }
+:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 2px; }
+
+.rb-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 0.78rem;
+  padding: 14px 22px; border-bottom: 1px solid var(--grid);
+}
+.rb-nav a { text-decoration: none; color: var(--phosphor); }
+.rb-cluster { color: var(--text-dim); }
+
+.rb-page { max-width: 760px; margin: 0 auto; padding: 48px 22px 80px; }
+.rb-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); margin-bottom: 16px; display: flex; gap: 12px; align-items: center; }
+.sev { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; border: 1px solid; border-radius: 3px; padding: 2px 7px; }
+.sev-1 { color: var(--crit); border-color: var(--crit); }
+.sev-2 { color: var(--phosphor); border-color: var(--phosphor); }
+.sev-3 { color: var(--telemetry); border-color: var(--telemetry); }
+
+h1 {
+  font-family: var(--display); font-stretch: 116%; font-weight: 820;
+  font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.1; letter-spacing: -0.015em;
+  color: #e8eef7; margin-bottom: 32px;
+}
+.rb-body h2 {
+  font-family: var(--mono); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--phosphor);
+  margin: 40px 0 12px;
+}
+.rb-body h2::before { content: '## '; color: var(--grid); }
+.rb-body p, .rb-body li { font-size: 1rem; margin-bottom: 14px; }
+.rb-body ul, .rb-body ol { padding-left: 24px; margin-bottom: 14px; }
+.rb-body li { margin-bottom: 6px; }
+.rb-body blockquote { border-left: 2px solid var(--phosphor); padding: 4px 0 4px 18px; color: var(--text-dim); margin-bottom: 18px; }
+.rb-body code { font-family: var(--mono); font-size: 0.85em; color: var(--phosphor); background: #ffb45414; border-radius: 3px; padding: 1px 5px; }
+.rb-body pre { background: var(--panel); border: 1px solid var(--grid); border-radius: 6px; padding: 18px; overflow-x: auto; margin: 8px 0 20px; }
+.rb-body pre code { background: none; color: var(--text); padding: 0; font-size: 0.82rem; line-height: 1.7; }
+.rb-body strong { color: #e8eef7; }
+.rb-body input[type='checkbox'] { accent-color: var(--phosphor); margin-right: 6px; }
+
+.rb-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--grid); font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); }
