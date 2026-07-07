@@ -1,12 +1,13 @@
 import * as THREE from 'three'
-import { MESH_CORE } from './layout.js'
+import { CONSTELLATION_CORE } from './layout.js'
+import { glowTexture } from './glow.js'
 
 const COL = {
-  idle: new THREE.Color(0x55708c),
-  hl: new THREE.Color(0x4fd6e3),
-  pin: new THREE.Color(0xffb454),
-  edgeIdle: new THREE.Color(0x2e456b),
-  edgeHl: new THREE.Color(0x4fd6e3),
+  idle: new THREE.Color(0x8ea6c8),
+  hl: new THREE.Color(0x8fc7ff),
+  pin: new THREE.Color(0xffd27a),
+  edgeIdle: new THREE.Color(0x2c3f63),
+  edgeHl: new THREE.Color(0x8fc7ff),
 }
 
 // tiny 3D force layout, run once at init (16 nodes — milliseconds)
@@ -49,7 +50,7 @@ function forceLayout(nodes, edges) {
   pos.forEach((p) => {
     p.sub(center).multiplyScalar(scale)
     p.y *= 0.62 // flatten — reads as a constellation, not a shapeless ball
-    p.add(MESH_CORE)
+    p.add(CONSTELLATION_CORE)
   })
   return pos
 }
@@ -67,10 +68,18 @@ export function buildSkillsGraph(scene, skills) {
   })
 
   const geo = new THREE.IcosahedronGeometry(0.62, 1)
+  const spark = glowTexture()
   const meshes = skills.nodes.map((n, i) => {
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: COL.idle, transparent: true, opacity: 0.95 }))
     m.position.copy(basePos[i])
     m.userData = { id: n.id, i, phase: Math.random() * Math.PI * 2 }
+    // star glow (child sprites are skipped by the non-recursive raycast)
+    const halo = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: spark, color: COL.idle, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false })
+    )
+    halo.scale.setScalar(3.4)
+    m.add(halo)
+    m.userData.halo = halo
     group.add(m)
     return m
   })
@@ -100,6 +109,8 @@ export function buildSkillsGraph(scene, skills) {
       const isNb = active != null && neighbors[active].has(i)
       m.material.color.copy(isPin ? COL.pin : isActive || isNb ? COL.hl : COL.idle)
       m.scale.setScalar(isActive || isPin ? 1.5 : isNb ? 1.15 : 1)
+      m.userData.halo.material.color.copy(m.material.color)
+      m.userData.halo.material.opacity = isActive || isPin ? 0.55 : isNb ? 0.4 : 0.28
     })
     skills.edges.forEach(([a, b], e) => {
       const touched = active != null && (idx[a] === active || idx[b] === active)

@@ -12,12 +12,12 @@
     "email": "namtiwari95@gmail.com"
   },
   "hero": {
-    "kubectlRow": {
-      "name": "namit",
+    "manifestRow": {
+      "callsign": "namit",
       "role": "DVP · Sr. Architect, SRE",
-      "org": "kotak-mahindra-bank",
-      "experience": "8y",
-      "status": "Running"
+      "station": "kotak-mahindra-bank",
+      "missionTime": "8y",
+      "status": "Nominal"
     }
   },
   "about": {
@@ -35,40 +35,233 @@
     "currentRole": {
       "heading": "Digital Platform Team · Mobile Banking 2.0",
       "teams": [
-        { "name": "Release Engineering", "desc": "CI/CD, GitOps, progressive delivery" },
-        { "name": "Infrastructure Engineering", "desc": "EKS platform, service mesh, networking" },
-        { "name": "VACA / Vulnerability Mgmt", "desc": "Scanning, patching cadence, posture" },
-        { "name": "Compliance", "desc": "RBI-regulated change & audit controls" },
-        { "name": "SRE", "desc": "SLOs, incident response, capacity" }
+        {
+          "name": "Release Engineering",
+          "desc": "CI/CD, GitOps, progressive delivery"
+        },
+        {
+          "name": "Infrastructure Engineering",
+          "desc": "EKS platform, service mesh, networking"
+        },
+        {
+          "name": "VACA / Vulnerability Mgmt",
+          "desc": "Scanning, patching cadence, posture"
+        },
+        {
+          "name": "Compliance",
+          "desc": "RBI-regulated change & audit controls"
+        },
+        {
+          "name": "SRE",
+          "desc": "SLOs, incident response, capacity"
+        }
       ]
     }
   },
   "skills": {
     "nodes": [
-      { "id": "aws", "label": "AWS / EKS", "group": "platform", "level": "Expert", "context": "Primary cloud since 2019. Designed and operate the EKS platform underneath Mobile Banking 2.0." },
-      { "id": "k8s", "label": "Kubernetes", "group": "platform", "level": "Expert", "context": "Multi-cluster production operations at bank scale — workload architecture, upgrades, hardening." },
-      { "id": "istio", "label": "Istio", "group": "mesh", "level": "Expert", "context": "Production service mesh with mTLS via AWS Private CA across banking microservices." },
-      { "id": "kong", "label": "Kong", "group": "mesh", "level": "Advanced", "context": "Dual-gateway ingress: separate internal and external traffic paths in front of the mesh." },
-      { "id": "terraform", "label": "Terraform", "group": "iac", "level": "Expert", "context": "Everything is a module. Cluster, mesh, and observability stacks are fully codified." },
-      { "id": "prometheus", "label": "Prometheus", "group": "observability", "level": "Expert", "context": "Metrics backbone — recording rules, federation, SLO burn-rate alerting." },
-      { "id": "grafana", "label": "Grafana", "group": "observability", "level": "Expert", "context": "Golden-signal dashboards per service; the single pane the war room actually uses." },
-      { "id": "jaeger", "label": "Jaeger", "group": "observability", "level": "Advanced", "context": "Distributed tracing across the mesh; latency archaeology during incidents." },
-      { "id": "kiali", "label": "Kiali", "group": "observability", "level": "Advanced", "context": "Mesh topology and traffic health — the map when a rollout goes sideways." },
-      { "id": "opensearch", "label": "OpenSearch", "group": "observability", "level": "Advanced", "context": "Centralized log store for the platform; lifecycle-managed indices at bank volume." },
-      { "id": "fluentbit", "label": "Fluent Bit", "group": "observability", "level": "Advanced", "context": "DaemonSet log pipeline feeding OpenSearch — parsing, enrichment, backpressure tuning." },
-      { "id": "argocd", "label": "ArgoCD / GitOps", "group": "delivery", "level": "Expert", "context": "Git is the source of truth. Drift is a bug. App-of-apps across environments." },
-      { "id": "python", "label": "Python", "group": "code", "level": "Advanced", "context": "Automation, operators, glue, and the LLM-agent prototypes in the AIOps roadmap." },
-      { "id": "aiops", "label": "AIOps / LLM agents", "group": "ai", "level": "Advanced", "context": "Authored a 12-month AI-infrastructure roadmap: alert-noise reduction, release risk scoring, SLO breach prediction." },
-      { "id": "drbcp", "label": "DR / BCP", "group": "resilience", "level": "Expert", "context": "DR architecture for RBI-regulated workloads — tested failovers, not paper exercises." },
-      { "id": "finops", "label": "FinOps", "group": "resilience", "level": "Advanced", "context": "Right-sizing, spot strategy, and showback for the platform's cloud spend." }
+      {
+        "id": "aws",
+        "label": "AWS / EKS",
+        "group": "platform",
+        "level": "Expert",
+        "context": "Primary cloud since 2019. Designed and operate the EKS platform underneath Mobile Banking 2.0."
+      },
+      {
+        "id": "k8s",
+        "label": "Kubernetes",
+        "group": "platform",
+        "level": "Expert",
+        "context": "Multi-cluster production operations at bank scale — workload architecture, upgrades, hardening."
+      },
+      {
+        "id": "istio",
+        "label": "Istio",
+        "group": "mesh",
+        "level": "Expert",
+        "context": "Production service mesh with mTLS via AWS Private CA across banking microservices."
+      },
+      {
+        "id": "kong",
+        "label": "Kong",
+        "group": "mesh",
+        "level": "Advanced",
+        "context": "Dual-gateway ingress: separate internal and external traffic paths in front of the mesh."
+      },
+      {
+        "id": "terraform",
+        "label": "Terraform",
+        "group": "iac",
+        "level": "Expert",
+        "context": "Everything is a module. Cluster, mesh, and observability stacks are fully codified."
+      },
+      {
+        "id": "prometheus",
+        "label": "Prometheus",
+        "group": "observability",
+        "level": "Expert",
+        "context": "Metrics backbone — recording rules, federation, SLO burn-rate alerting."
+      },
+      {
+        "id": "grafana",
+        "label": "Grafana",
+        "group": "observability",
+        "level": "Expert",
+        "context": "Golden-signal dashboards per service; the single pane the war room actually uses."
+      },
+      {
+        "id": "jaeger",
+        "label": "Jaeger",
+        "group": "observability",
+        "level": "Advanced",
+        "context": "Distributed tracing across the mesh; latency archaeology during incidents."
+      },
+      {
+        "id": "kiali",
+        "label": "Kiali",
+        "group": "observability",
+        "level": "Advanced",
+        "context": "Mesh topology and traffic health — the map when a rollout goes sideways."
+      },
+      {
+        "id": "opensearch",
+        "label": "OpenSearch",
+        "group": "observability",
+        "level": "Advanced",
+        "context": "Centralized log store for the platform; lifecycle-managed indices at bank volume."
+      },
+      {
+        "id": "fluentbit",
+        "label": "Fluent Bit",
+        "group": "observability",
+        "level": "Advanced",
+        "context": "DaemonSet log pipeline feeding OpenSearch — parsing, enrichment, backpressure tuning."
+      },
+      {
+        "id": "argocd",
+        "label": "ArgoCD / GitOps",
+        "group": "delivery",
+        "level": "Expert",
+        "context": "Git is the source of truth. Drift is a bug. App-of-apps across environments."
+      },
+      {
+        "id": "python",
+        "label": "Python",
+        "group": "code",
+        "level": "Advanced",
+        "context": "Automation, operators, glue, and the LLM-agent prototypes in the AIOps roadmap."
+      },
+      {
+        "id": "aiops",
+        "label": "AIOps / LLM agents",
+        "group": "ai",
+        "level": "Advanced",
+        "context": "Authored a 12-month AI-infrastructure roadmap: alert-noise reduction, release risk scoring, SLO breach prediction."
+      },
+      {
+        "id": "drbcp",
+        "label": "DR / BCP",
+        "group": "resilience",
+        "level": "Expert",
+        "context": "DR architecture for RBI-regulated workloads — tested failovers, not paper exercises."
+      },
+      {
+        "id": "finops",
+        "label": "FinOps",
+        "group": "resilience",
+        "level": "Advanced",
+        "context": "Right-sizing, spot strategy, and showback for the platform's cloud spend."
+      }
     ],
     "edges": [
-      ["aws", "k8s"], ["k8s", "istio"], ["istio", "kong"], ["istio", "kiali"],
-      ["istio", "jaeger"], ["k8s", "argocd"], ["terraform", "aws"], ["terraform", "k8s"],
-      ["prometheus", "grafana"], ["prometheus", "k8s"], ["fluentbit", "opensearch"],
-      ["fluentbit", "k8s"], ["aiops", "prometheus"], ["aiops", "python"], ["aiops", "opensearch"],
-      ["drbcp", "aws"], ["finops", "aws"], ["python", "k8s"], ["grafana", "kiali"],
-      ["argocd", "istio"], ["jaeger", "opensearch"], ["drbcp", "k8s"]
+      [
+        "aws",
+        "k8s"
+      ],
+      [
+        "k8s",
+        "istio"
+      ],
+      [
+        "istio",
+        "kong"
+      ],
+      [
+        "istio",
+        "kiali"
+      ],
+      [
+        "istio",
+        "jaeger"
+      ],
+      [
+        "k8s",
+        "argocd"
+      ],
+      [
+        "terraform",
+        "aws"
+      ],
+      [
+        "terraform",
+        "k8s"
+      ],
+      [
+        "prometheus",
+        "grafana"
+      ],
+      [
+        "prometheus",
+        "k8s"
+      ],
+      [
+        "fluentbit",
+        "opensearch"
+      ],
+      [
+        "fluentbit",
+        "k8s"
+      ],
+      [
+        "aiops",
+        "prometheus"
+      ],
+      [
+        "aiops",
+        "python"
+      ],
+      [
+        "aiops",
+        "opensearch"
+      ],
+      [
+        "drbcp",
+        "aws"
+      ],
+      [
+        "finops",
+        "aws"
+      ],
+      [
+        "python",
+        "k8s"
+      ],
+      [
+        "grafana",
+        "kiali"
+      ],
+      [
+        "argocd",
+        "istio"
+      ],
+      [
+        "jaeger",
+        "opensearch"
+      ],
+      [
+        "drbcp",
+        "k8s"
+      ]
     ],
     "groups": {
       "platform": "Platform",
@@ -83,41 +276,66 @@
   },
   "projects": [
     {
-      "id": "INC-2401",
+      "id": "MSN-01",
       "title": "Zero-trust service mesh for a bank",
-      "stack": ["Istio", "AWS PCA", "Kong", "EKS", "mTLS"],
+      "stack": [
+        "Istio",
+        "AWS PCA",
+        "Kong",
+        "EKS",
+        "mTLS"
+      ],
       "problem": "East–west traffic between banking microservices was unencrypted and invisible, and a single shared ingress mixed internal and external traffic paths — unacceptable for a regulated workload.",
       "action": "Designed and shipped a production Istio service mesh on EKS with mTLS anchored to AWS Private CA, fronted by a Kong dual-gateway ingress that hard-separates internal and external traffic.",
       "impact": "100% of service-to-service traffic now rides mTLS with automated cert rotation. TODO: services onboarded, p99 latency overhead, cert-rotation incidents (zero so far)."
     },
     {
-      "id": "INC-2402",
+      "id": "MSN-02",
       "title": "Centralized logging pipeline",
-      "stack": ["Fluent Bit", "OpenSearch", "EKS"],
+      "stack": [
+        "Fluent Bit",
+        "OpenSearch",
+        "EKS"
+      ],
       "problem": "Logs lived and died on individual nodes. Debugging a cross-service failure meant kubectl-exec archaeology across dozens of pods under incident pressure.",
       "action": "Rolled out a Fluent Bit DaemonSet pipeline into OpenSearch — structured parsing, Kubernetes metadata enrichment, index lifecycle management sized for bank-scale volume.",
       "impact": "One query now answers what used to take an hour of pod spelunking. TODO: GB/day ingested, MTTR delta, retention window."
     },
     {
-      "id": "INC-2403",
+      "id": "MSN-03",
       "title": "12-month AIOps roadmap for a regulated bank",
-      "stack": ["LLM agents", "Python", "Prometheus", "OpenSearch"],
+      "stack": [
+        "LLM agents",
+        "Python",
+        "Prometheus",
+        "OpenSearch"
+      ],
       "problem": "Alert volume outgrew human triage, and release risk was judged by gut feel — in an environment where a bad call is a regulatory event, not just a bad day.",
       "action": "Authored the bank's 12-month AI-infrastructure roadmap: alert-noise reduction via correlation, ML-scored release risk gates in the pipeline, and predictive SLO-breach detection on golden signals.",
       "impact": "Roadmap approved and funded; first phase in flight. TODO: % alert reduction in pilot, releases scored, prediction lead-time."
     },
     {
-      "id": "INC-2404",
+      "id": "MSN-04",
       "title": "Full observability stack rollout",
-      "stack": ["Prometheus", "Grafana", "Jaeger", "Kiali"],
+      "stack": [
+        "Prometheus",
+        "Grafana",
+        "Jaeger",
+        "Kiali"
+      ],
       "problem": "Every team had its own half-configured dashboards and nobody trusted any of them. Incidents began with an argument about whose graph was right.",
       "action": "Stood up a unified stack — Prometheus metrics with SLO burn-rate alerts, golden-signal Grafana dashboards per service, Jaeger tracing through the mesh, Kiali for topology.",
       "impact": "One agreed-upon picture of production. War rooms start with data, not debate. TODO: services covered, alert precision before/after."
     },
     {
-      "id": "INC-2405",
+      "id": "MSN-05",
       "title": "DR/BCP for RBI-regulated workloads",
-      "stack": ["AWS", "Multi-region", "RTO/RPO", "Chaos drills"],
+      "stack": [
+        "AWS",
+        "Multi-region",
+        "RTO/RPO",
+        "Chaos drills"
+      ],
       "problem": "Regulatory DR requirements demanded provable recovery — not a document that claims failover works, but a failover that actually has.",
       "action": "Architected the DR/BCP posture for the platform's banking workloads: multi-region topology, data replication strategy, runbooked failover, and scheduled game-day drills.",
       "impact": "Recovery is rehearsed, timed, and evidenced for audit. TODO: measured RTO/RPO, drill cadence, last failover duration."
@@ -125,6 +343,6 @@
   ],
   "contact": {
     "formAction": "https://formspree.io/f/TODO_FORM_ID",
-    "note": "Evaluating me for a Principal SRE, Platform Architect, or engineering-management role? Open an incident — I acknowledge fast."
+    "note": "Evaluating me for a Principal SRE, Platform Architect, or engineering-management role? Open a channel — I acknowledge fast."
   }
 }

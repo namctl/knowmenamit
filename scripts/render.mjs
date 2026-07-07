@@ -33,28 +33,28 @@ const fmtDate = (d) => new Date(d).toISOString().slice(0, 10)
 // ---------- section templates ----------
 
 function heroHtml(p) {
-  const r = p.hero.kubectlRow
+  const r = p.hero.manifestRow
   const pad = (s, n) => esc(s) + ' '.repeat(Math.max(1, n - s.length))
   return `
-<div class="term" role="group" aria-label="Terminal introduction">
-  <div class="term-titlebar" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span>namit@control-plane:~</div>
+<div class="term" role="group" aria-label="Mission console introduction">
+  <div class="term-titlebar" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span>namit@mission-control:~</div>
   <div class="term-body">
     <p class="term-line"><span class="prompt" aria-hidden="true">$</span> <span class="cmd" data-type>whoami</span></p>
     <h1 class="term-name">${esc(p.name)} <span class="accent">— ${esc(p.title)}</span></h1>
-    <p class="term-line"><span class="prompt" aria-hidden="true">$</span> <span class="cmd" data-type>kubectl get engineer namit -o wide</span></p>
-    <pre class="term-table" tabindex="-1">${pad('NAME', 8)}${pad('ROLE', 28)}${pad('ORG', 22)}${pad('EXP', 5)}STATUS
-${pad(r.name, 8)}${pad(r.role, 28)}${pad(r.org, 22)}${pad(r.experience, 5)}<span class="ok">${esc(r.status)}</span></pre>
+    <p class="term-line"><span class="prompt" aria-hidden="true">$</span> <span class="cmd" data-type>telemetry crew/namit --wide</span></p>
+    <pre class="term-table" tabindex="-1">${pad('CALLSIGN', 10)}${pad('ROLE', 28)}${pad('STATION', 22)}${pad('T+', 5)}STATUS
+${pad(r.callsign, 10)}${pad(r.role, 28)}${pad(r.station, 22)}${pad(r.missionTime, 5)}<span class="ok">${esc(r.status)}</span></pre>
     <p class="term-summary">${esc(p.summary)}</p>
   </div>
 </div>
-<p class="uptime-badge"><span class="ok-dot" aria-hidden="true"></span>99.99% availability · <span data-uptime>8.0</span> years in production</p>`
+<p class="uptime-badge"><span class="ok-dot" aria-hidden="true"></span>99.99% availability · <span data-uptime>8.0</span> years on mission</p>`
 }
 
 function aboutHtml(p) {
   const a = p.about
   return `
 <article class="panel">
-  <h3 class="panel-title">$ cat /etc/namit/bio</h3>
+  <h3 class="panel-title">$ cat /crew/namit/bio</h3>
   <p>${esc(a.bio)}</p>
 </article>
 <article class="panel">
@@ -98,9 +98,9 @@ function projectsHtml(p) {
       <h3 id="pm-${esc(pr.id)}" class="pm-title">${esc(pr.title)}</h3>
       <ul class="pm-stack" role="list">${pr.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
     </header>
-    <div class="pm-section"><h4>Problem</h4><p>${esc(pr.problem)}</p></div>
-    <div class="pm-section"><h4>Action</h4><p>${esc(pr.action)}</p></div>
-    <div class="pm-section pm-impact"><h4>Impact</h4><p>${todoMark(pr.impact)}</p></div>
+    <div class="pm-section"><h4>Situation</h4><p>${esc(pr.problem)}</p></div>
+    <div class="pm-section"><h4>Maneuver</h4><p>${esc(pr.action)}</p></div>
+    <div class="pm-section pm-impact"><h4>Outcome</h4><p>${todoMark(pr.impact)}</p></div>
   </article>
 </div>`).join('\n')
 }
@@ -120,18 +120,18 @@ function blogHtml(posts) {
     </a>
   </li>`).join('\n')}
 </ol>
-<p class="runbook-note">SEV-1 = deep dive · SEV-3 = quick tip. Runbooks are written after the pager stops.</p>`
+<p class="runbook-note">SEV-1 = deep dive · SEV-3 = quick pass. Flight logs are written after the pager stops.</p>`
 }
 
 function contactHtml(p) {
   const l = p.links
   return `
 <p class="contact-note">${esc(p.contact.note)}</p>
-<form class="incident-form" method="POST" action="${esc(p.contact.formAction)}" data-mailto="${esc(l.email)}">
-  <div class="field"><label for="f-name">reporter</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
-  <div class="field"><label for="f-email">callback channel</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-  <div class="field"><label for="f-msg">incident description</label><textarea id="f-msg" name="message" rows="5" required placeholder="Role, team, and what you'd like to talk about…"></textarea></div>
-  <button class="btn-trigger" type="submit">▲ Trigger incident</button>
+<form class="hail-form" method="POST" action="${esc(p.contact.formAction)}" data-mailto="${esc(l.email)}">
+  <div class="field"><label for="f-name">callsign</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
+  <div class="field"><label for="f-email">return channel</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
+  <div class="field"><label for="f-msg">transmission</label><textarea id="f-msg" name="message" rows="5" required placeholder="Role, team, and what you'd like to talk about…"></textarea></div>
+  <button class="btn-transmit" type="submit">▲ Transmit hail</button>
   <p class="form-status" role="status" data-form-status></p>
 </form>
 <ul class="contact-links" role="list">
@@ -192,14 +192,14 @@ function blogPageHtml(post, p) {
 <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
-<nav class="rb-nav"><a href="/#blog">← runbooks</a><span class="rb-cluster">cluster: knowmenamit-prod</span></nav>
+<nav class="rb-nav"><a href="/#blog">← flight logs</a><span class="rb-cluster">stn/knowmenamit · low orbit</span></nav>
 <main class="rb-page">
   <p class="rb-meta"><span class="sev sev-${post.sev}">SEV-${post.sev}</span> <time datetime="${fmtDate(post.date)}">${fmtDate(post.date)}</time> · ${post.readTime} min read</p>
   <h1>${esc(post.title)}</h1>
   <article class="rb-body">
 ${post.html}
   </article>
-  <footer class="rb-footer"><a href="/#blog">← all runbooks</a> · <a href="/#contact">page me</a></footer>
+  <footer class="rb-footer"><a href="/#blog">← all flight logs</a> · <a href="/#contact">hail the station</a></footer>
 </main>
 </body>
 </html>`

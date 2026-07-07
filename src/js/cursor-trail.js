@@ -1,5 +1,5 @@
-// Trace-span cursor trail: short-lived cyan segments that decay like spans
-// in a waterfall. 2D canvas overlay, desktop pointers only, ~zero cost idle.
+// Telemetry cursor trail: short-lived earthlight segments that decay like a
+// downlink signal. 2D canvas overlay, desktop pointers only, ~zero cost idle.
 export function initTrail() {
   const host = document.getElementById('trail')
   const canvas = document.createElement('canvas')
@@ -43,14 +43,14 @@ export function initTrail() {
       if (age >= 1) continue
       alive = true
       const a = (1 - age) * 0.35
-      ctx.strokeStyle = `rgba(79, 214, 227, ${a})`
+      ctx.strokeStyle = `rgba(143, 199, 255, ${a})`
       ctx.beginPath()
       ctx.moveTo(pts[i - 1].x, pts[i - 1].y)
       ctx.lineTo(p.x, p.y)
       ctx.stroke()
       if (p.label) {
-        ctx.fillStyle = `rgba(79, 214, 227, ${a * 0.9})`
-        ctx.fillText(`span=${p.label}`, p.x + 8, p.y - 6)
+        ctx.fillStyle = `rgba(143, 199, 255, ${a * 0.9})`
+        ctx.fillText(`tx=${p.label}`, p.x + 8, p.y - 6)
       }
     }
     if (alive) raf = requestAnimationFrame(draw)

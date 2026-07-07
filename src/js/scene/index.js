@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import profile from '../../../content/profile.json'
-import { buildCluster } from './cluster.js'
+import { buildStation } from './station.js'
 import { buildSkillsGraph } from './skillsGraph.js'
 import { buildCameraRig } from './cameraPath.js'
 
@@ -15,17 +15,17 @@ export function initScene(tier, hud) {
     antialias: tier === 'full',
     powerPreference: 'high-performance',
   })
-  renderer.setClearColor(0x0a0e1a, 1)
+  renderer.setClearColor(0x060b16, 1)
   const dprCap = tier === 'full' ? 2 : 1.5
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, dprCap))
   renderer.setSize(window.innerWidth, window.innerHeight)
 
   const scene = new THREE.Scene()
-  scene.fog = new THREE.FogExp2(0x0a0e1a, 0.0042)
+  scene.fog = new THREE.FogExp2(0x060b16, 0.0034)
 
-  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500)
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 600)
 
-  const cluster = buildCluster(scene, tier)
+  const station = buildStation(scene, tier)
   const skills = buildSkillsGraph(scene, profile.skills)
   const rig = buildCameraRig(camera)
 
@@ -113,7 +113,7 @@ export function initScene(tier, hud) {
   }
   function togglePin(id) {
     const pinned = skills.togglePin(id)
-    if (pinned) hud.log(`pinned <span class="t">skill/${pinned}</span> — connections traced`)
+    if (pinned) hud.log(`locked <span class="t">sys/${pinned}</span> — links traced`)
     syncState()
   }
 
@@ -155,7 +155,7 @@ export function initScene(tier, hud) {
     const drift = smoothP < 0.04 ? { t: elapsed, amp: (1 - smoothP / 0.04) * 1.6 } : null
     rig.apply(smoothP, drift)
 
-    cluster.update(dt, elapsed)
+    station.update(dt, elapsed)
     const inSkills = rig.inSkills(smoothP)
     if (inSkills) skills.update(elapsed)
 
@@ -233,8 +233,8 @@ export function initScene(tier, hud) {
 
   // ---------- boot ----------
   start()
-  cluster.startBoot()
-  hud.log(`cluster <span class="t">knowmenamit-prod</span> booting…`)
-  setTimeout(() => hud.log(`node ring online — <span class="ok">7/7 Ready</span>`), 1400)
-  setTimeout(() => hud.log(`scheduled ${cluster.podCount} pods <span class="ok">✓</span> mesh traffic flowing`), 2600)
+  station.startBoot()
+  hud.log(`station <span class="t">knowmenamit</span> — telemetry link up…`)
+  setTimeout(() => hud.log(`ring pressurized — <span class="ok">7/7 modules nominal</span>`), 1400)
+  setTimeout(() => hud.log(`tracking ${station.craftCount} craft <span class="ok">✓</span> supply lines flowing`), 2600)
 }

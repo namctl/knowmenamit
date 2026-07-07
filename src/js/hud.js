@@ -13,7 +13,7 @@ export function initHud() {
   const rolloutN = document.querySelector('[data-rollout-n]')
   const fpsEl = document.querySelector('[data-fps]')
 
-  // --- namespace menu (the site's only nav) ---
+  // --- sector menu (the site's only nav) ---
   const closeMenu = () => {
     menu.hidden = true
     nsBtn.setAttribute('aria-expanded', 'false')
@@ -48,7 +48,7 @@ export function initHud() {
     setTimeout(() => line.remove(), 5000)
   }
 
-  // --- current namespace tracking ---
+  // --- current sector tracking ---
   let currentIdx = -1
   let maxIdx = 0
   const io = new IntersectionObserver(
@@ -63,14 +63,14 @@ export function initHud() {
         nsLabel.textContent = ns
         rolloutN.textContent = `${maxIdx + 1}/${sections.length}`
         menu.querySelectorAll('a').forEach((a, i) => a.setAttribute('aria-current', String(i === idx)))
-        log(`ctx switched → <span class="t">ns/${ns}</span> <span class="ok">✓</span>`)
+        log(`crossed into <span class="t">${ns}</span> <span class="ok">✓</span>`)
       }
     },
     { rootMargin: '-45% 0px -45% 0px' }
   )
   sections.forEach((s) => io.observe(s))
 
-  // --- rollout % (scroll progress as a deployment) ---
+  // --- approach % (scroll progress as the docking approach) ---
   let ticking = false
   function onScroll() {
     if (ticking) return

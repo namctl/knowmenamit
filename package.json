@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "knowmenamit.com — Namit Tiwari, Site Reliability Architect. A 3D journey through a production Kubernetes cluster.",
+  "description": "knowmenamit.com — Namit Tiwari, Site Reliability Architect. A 3D flight through an orbital station.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

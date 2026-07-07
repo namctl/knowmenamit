@@ -1,10 +1,10 @@
-# knowmenamit.com — "Inside the Cluster"
+# knowmenamit.com — "Orbital Operations"
 
 Personal site of **Namit Tiwari — Site Reliability Architect**. The whole site is a
-3D journey through a stylized production Kubernetes cluster: scroll flies a camera
-past the control plane, into `node/namit`, through a force-directed service mesh of
-skills, along five production workloads, down to the runbook archive, and out the
-far side for the full-cluster money shot.
+3D approach flight to a wheel-shaped orbital station over a holographic planet:
+scroll flies a camera past mission control, docks at the crew module, through a
+force-directed constellation of skills, along five mission satellites, down to the
+flight-log relay, and out the far side for the full-station money shot.
 
 Stack: **Vite + vanilla JS + Three.js + GSAP ScrollTrigger**. Static output — host it
 anywhere.
@@ -25,7 +25,7 @@ All copy lives in `content/`, not in components:
 | File | What it controls |
 |---|---|
 | `content/profile.json` | Name, role, bio, philosophy, skills graph (nodes/edges/tooltips), the five project postmortems, contact links, career start date (drives the uptime counters) |
-| `content/blog/*.md` | Runbook posts. Front-matter: `title`, `sev` (1 = deep dive, 3 = quick tip), `date`, `summary`, `readTime` |
+| `content/blog/*.md` | Flight-log posts. Front-matter: `title`, `sev` (1 = deep dive, 3 = quick tip), `date`, `summary`, `readTime` |
 
 The build pipeline (`scripts/render.mjs`, wired into Vite) injects `profile.json`
 into the page, renders each markdown post to a static page under `/blog/<slug>/`,
@@ -40,7 +40,7 @@ then the form falls back to a `mailto:`).
 
 The site self-selects one of three tiers (`src/js/tier.js`):
 
-- **full** — desktop, hardware WebGL: full cluster, 63 pods, 240 traffic particles, cursor trace-trail
+- **full** — desktop, hardware WebGL: full station, 56 service craft, 220 traffic particles, cursor telemetry trail
 - **lite** — < 768px or coarse pointer: reduced geometry and particle counts, DPR capped at 1.5
 - **static** — `prefers-reduced-motion`, no WebGL, or a *software* GL rasterizer (SwiftShader/llvmpipe): no canvas at all, same content as a clean scrolling page
 
@@ -98,14 +98,15 @@ src/
   main.js           ← entry: tier detection, lazy 3D init
   styles/main.css   ← design tokens + all styling
   js/
-    hud.js          ← bottom status bar: nav, rollout %, log feed, uptime
-    typing.js       ← hero terminal boot sequence
+    hud.js          ← bottom status bar: nav, approach %, log feed, mission time
+    typing.js       ← hero console boot sequence
     reveal.js       ← scroll-in reveals (IntersectionObserver)
-    form.js         ← incident form (Formspree / mailto fallback)
-    cursor-trail.js ← trace-span pointer trail
+    form.js         ← hail form (Formspree / mailto fallback)
+    cursor-trail.js ← telemetry pointer trail
     scene/
       layout.js     ← world coordinates (single source of truth)
-      cluster.js    ← node ring, pods, mesh edges, traffic, racks
+      station.js    ← module ring, craft, supply lines, satellites, relay, planet
+      glow.js       ← shared sprite texture
       skillsGraph.js← force-directed skills constellation
       cameraPath.js ← scroll-driven camera spline (built from DOM offsets)
       index.js      ← renderer, loop, interactions, ScrollTrigger

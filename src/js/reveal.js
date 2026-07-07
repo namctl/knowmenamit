@@ -1,6 +1,6 @@
 // Scroll-in reveals. Elements are only hidden once JS runs (html[data-js]),
 // so content is always visible without JS. Static tier shows everything.
-const TARGETS = '.panel, .pm-card, .runbook, .incident-form, .contact-links, .skill-group, .section h2, .eyebrow, .section-lede, .footer-curl'
+const TARGETS = '.panel, .pm-card, .runbook, .hail-form, .contact-links, .skill-group, .section h2, .eyebrow, .section-lede, .footer-curl'
 
 export function initReveal() {
   const els = [...document.querySelectorAll(TARGETS)]

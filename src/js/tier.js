@@ -1,5 +1,5 @@
 // Rendering tiers:
-//   full   — desktop, WebGL, motion OK: full cluster, bloom-free glow, cursor trail
+//   full   — desktop, WebGL, motion OK: full station, bloom-free glow, cursor trail
 //   lite   — small screens / coarse pointers: reduced geometry + particle counts
 //   static — reduced motion or no WebGL: no canvas at all, same content
 export function detectTier() {
