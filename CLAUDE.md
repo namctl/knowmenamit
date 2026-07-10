@@ -1,35 +1,37 @@
 # knowmenamit.com — maintainer notes for Claude
 
-Personal site of Namit Tiwari (Site Reliability Architect). One-page 3D scrollytelling
-portfolio, theme **"Orbital Operations"**: scrolling flies a camera through a wheel-shaped
-orbital station above a holographic planet. Vite + vanilla JS + Three.js + GSAP
-ScrollTrigger. Static output, no backend.
+Personal site of Namit Tiwari (Principal Infrastructure & Reliability Engineer).
+**v2 "Boring by design"**: a plain-English, recruiter-readable portfolio — conventional
+top nav and scannable sections — with one signature 3D element: the **self-healing
+cluster** in the hero (nodes fail red, shrink out, respawn green; a live counter ticks).
+Vite + vanilla JS + Three.js. Static output, no backend. The v1 space-station
+scrollytelling theme was retired in July 2026 because non-technical visitors couldn't
+parse it; don't reintroduce metaphor-first navigation or jargon chrome.
 
 ## The one rule that must survive every edit
 
-The **presentation layer speaks spaceflight, never Kubernetes**. Namit's audience includes
-recruiters who don't know what a pod is; the site was deliberately rethemed away from K8s
-jargon in July 2026. Chrome/framing vocabulary: deck/ · sys/ · log/ · comms/, mission
-control, crew module, constellation, mission log (MSN-xx), flight logs, "hail the station",
-approach %, T+ mission time. The *content* (skills, projects, blog posts) may freely name
-Kubernetes, Istio, EKS, etc. — that's his real expertise. Don't reintroduce kubectl/ns/pods
-into HUD text, section headers, form labels, or the hero console.
+**Anyone — recruiter, family, non-engineer — must be able to scan the page.** Plain
+section names (About / Experience / Projects / Skills / Blog / Contact), real company
+names and dates, impact numbers stated in plain words. Technical terms are fine inside
+content (that's his expertise); framing/chrome copy stays jargon-free. Color rules:
+teal = interactive/machine, amber = impact numbers only, green = tiny status dots only.
 
 ## Editing content (the common request — no code needed)
 
-- `content/profile.json` — name, bio, philosophy, skills graph (nodes/edges/hover context),
-  the five mission debriefs (`problem`/`action`/`impact` render as Situation/Maneuver/Outcome),
-  contact links, `careerStart` (drives the live uptime counters).
-- `content/blog/*.md` — flight-log posts. Front-matter: `title`, `sev` (1 = deep dive,
-  3 = quick pass), `date`, `summary`, `readTime`. Both current posts are **dummy templates**.
-- Open TODOs from Namit: impact metrics in `profile.json` are marked `TODO:` (they render as
-  visible amber marks — intentional until he supplies numbers), and `contact.formAction`
-  needs a real Formspree ID (until then the form falls back to mailto).
+- `content/profile.json` — everything: hero copy, metrics band, bio, focus cards,
+  experience timeline (companies → roles → bullets → award), project cards, skill
+  groups, education, contact. Rendered at build time by `scripts/render.mjs` via
+  `<!--inject:xxx-->` slots in `index.html`; template markup lives in render.mjs.
+- `content/blog/*.md` — posts. Front-matter: `title`, `sev` (1 = "Deep dive",
+  3 = "Quick read"), `date`, `summary`, `readTime`. Both current posts are **dummy
+  templates** Namit will replace as he starts writing.
+- `public/Namit_Tiwari_Resume.pdf` — the committed résumé served by the Download
+  buttons; replace the file to update it.
+- Open TODO: `contact.formAction` needs a real Formspree ID (until then the form
+  falls back to mailto).
 
-`scripts/render.mjs` (wired into Vite, dev + build) injects profile.json into `index.html`
-via `<!--inject:xxx-->` slots, renders each post to `/blog/<slug>/`, and regenerates the
-sitemap. Section templates (hero console, cards, form) live there, not in index.html.
-In dev, `content/` edits hot-reload.
+In dev, `content/` edits hot-reload. Blog pages render to `/blog/<slug>/`; sitemap
+regenerates on every build.
 
 ## Commands
 
@@ -38,48 +40,49 @@ npm run dev                 # http://localhost:5173
 npm run build               # → dist/
 npm run preview             # serve dist/
 npx wrangler deploy         # Cloudflare, serves ./dist (wrangler.jsonc)
-node scripts/shoot.mjs --out shot.png --at 0.31   # screenshot any scroll fraction or --at <#id>
-node scripts/debug-path.mjs                       # dump camera keyframe fractions
+node scripts/shoot.mjs --out shot.png                      # hero screenshot
+node scripts/shoot.mjs --out shot.png --at experience      # any section id or fraction
+node scripts/shoot.mjs --out shot.png --w 390 --h 844      # mobile
 ```
 
-**Always verify visual changes with shoot.mjs screenshots** — hero (`--at 0` default),
-`--at 0.33` (constellation), `--at 0.5` (a mission card), `--at 0.985` (departure shot),
-plus `--w 390 --h 844` for mobile. It forces `?tier=full` because headless Chrome uses
-SwiftShader, which the site would otherwise downgrade to static.
+**Always verify visual changes with shoot.mjs screenshots** (hero, one content
+section, mobile). It targets :5199 by default (`npm run preview -- --port 5199`)
+and forces `?tier=full` because headless Chrome's SwiftShader would otherwise be
+downgraded to the static tier.
 
 ## Architecture
 
-- Three rendering tiers (`src/js/tier.js`): full / lite (<768px or coarse pointer) /
-  static (reduced-motion, no WebGL, or software GL — no canvas at all). Preview with
-  `?tier=full|lite|static`. All text is real DOM; the 3D canvas is `aria-hidden`
-  decoration, so SEO/screen readers/no-JS see everything. Keep it that way.
-- `src/js/scene/layout.js` — **single source of truth for world coordinates** (module ring,
-  hub, constellation core, satellites, relay, planet). Geometry and camera both import it;
-  never hardcode positions elsewhere.
-- `src/js/scene/station.js` — all station geometry + boot animation + per-frame update.
-- `src/js/scene/skillsGraph.js` — force-directed constellation (layout computed once at init).
-- `src/js/scene/cameraPath.js` — camera spline built from **actual DOM section offsets**
-  (resize-safe, rebuilt on ScrollTrigger refresh). Gotcha: for mission cards, the look
-  target is pulled toward the card's side so the satellite lands on the *empty* half —
-  `cardOnLeft ? -7.5 : +7.5`. That sign was once inverted; if satellites hide behind
-  cards, that line is the suspect.
-- `src/js/scene/index.js` — renderer, scroll→camera, raycast hover, HUD boot log lines.
-- `src/js/hud.js` — bottom status bar; sector names come from each section's `data-ns`.
-- `src/styles/main.css` — design tokens. Palette: `--space #060B16`, `--solar #FFD27A`
-  (gold, primary accent), `--horizon #8FC7FF` (earthlight blue, secondary), ok/warn/crit.
-  `public/blog.css` duplicates the tokens for standalone blog pages — keep them in sync.
+- Three rendering tiers (`src/js/tier.js`): full / lite (<768px or coarse pointer:
+  smaller lattice, fewer packets, DPR 1.5) / static (reduced motion, no WebGL, or
+  software GL — canvas hidden, an inline SVG fallback shows instead). Preview with
+  `?tier=full|lite|static`. All text is real DOM; the canvas is `aria-hidden`
+  decoration. Keep it that way.
+- `src/js/hero3d.js` — the entire 3D layer (lazy-loaded after `load` so text wins
+  LCP): jittered lattice of instanced boxes, nearest-neighbour edges, additive
+  packet points, the fail→respawn state machine, drag-to-rotate with inertia.
+  Pauses rendering off-screen and in hidden tabs. The healed counter writes into
+  `[data-heal-count]` and un-hides `[data-scene-caption]`.
+- `src/js/nav.js` — IntersectionObserver active-section highlight in the top nav.
+- `src/js/reveal.js` — scroll-in reveals, JS-gated (`html[data-js]`) so no-JS
+  visitors see everything.
+- `src/styles/main.css` — all tokens at the top: `--bg #0B0F14`, `--teal #3FD9C0`
+  (primary accent — matches the résumé PDF's brand), `--amber #FFB454` (numbers),
+  `--faint` is contrast-tuned (AA) — don't darken it. `public/blog.css` duplicates
+  the tokens for standalone blog pages — keep them in sync.
+- Fonts: self-hosted variable Archivo (display uses `font-stretch` 112–118%) +
+  JetBrains Mono, copied from node_modules into `public/fonts/` by render.mjs.
+  No external requests anywhere.
 
 ## Generated vs committed
 
-`public/blog/`, `public/fonts/`, `public/sitemap.xml`, and `dist/` are **gitignored** and
-rebuilt on every dev/build (fonts are copied out of node_modules). `public/og.png` and
-`public/favicon.svg` are committed sources — if the hero look changes materially, regenerate
-og.png: `node scripts/shoot.mjs --out public/og.png --w 1200 --h 630 --wait 5000` (dev
-server must be running on :5199, or pass `--url`).
+`public/blog/`, `public/fonts/`, `public/sitemap.xml`, and `dist/` are gitignored
+and rebuilt every dev/build. Committed sources: `public/og.png`, `public/favicon.svg`,
+`public/Namit_Tiwari_Resume.pdf`, `public/robots.txt`. If the hero changes materially,
+regenerate og.png:
+`node scripts/shoot.mjs --out public/og.png --w 1200 --h 630 --wait 5000 --url "http://localhost:5199/?tier=full"`.
 
 ## Quality floor (don't regress)
 
-Lighthouse was 98/100/100/100. The 3D layer lazy-loads after first paint so text wins LCP.
-Reduced motion is fully respected (static tier + CSS). Keyboard focus is visible everywhere;
-the skills rail buttons mirror the 3D raycast state. Test at 390px width before shipping
-layout changes.
+Lighthouse 99 / 100 / 100 / 100 (perf / a11y / best-practices / SEO) against the
+production build. 3D lazy-loads after first paint. Reduced motion fully respected.
+Keyboard focus visible everywhere. Test at 390px width before shipping layout changes.

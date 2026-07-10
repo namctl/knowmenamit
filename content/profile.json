@@ -1,348 +1,155 @@
 {
   "name": "Namit Tiwari",
-  "title": "Site Reliability Architect",
-  "role": "DVP · Senior Architect (SRE & DevOps)",
+  "title": "Principal Infrastructure & Reliability Engineer",
+  "role": "DVP — SRE / DevOps",
   "org": "Kotak Mahindra Bank",
-  "careerStart": "2018-07-01",
+  "careerStart": "2018-08-01",
+  "location": "Gurugram, India · open to relocation",
   "domain": "knowmenamit.com",
-  "summary": "I build and run the digital platform behind Kotak's Mobile Banking 2.0 — banking infrastructure that millions of customers rely on and never have to think about.",
+  "resumeFile": "/Namit_Tiwari_Resume.pdf",
+  "summary": "Principal-level infrastructure engineer. Eight years building the platforms behind Kotak Mahindra Bank, Meesho, and Traveloka — making production systems faster, cheaper, and boring to operate.",
   "links": {
     "linkedin": "https://www.linkedin.com/in/namit-tiwari-devops",
     "github": "https://github.com/namctl",
     "email": "namtiwari95@gmail.com"
   },
   "hero": {
-    "manifestRow": {
-      "callsign": "namit",
-      "role": "DVP · Sr. Architect, SRE",
-      "station": "kotak-mahindra-bank",
-      "missionTime": "8y",
-      "status": "Nominal"
-    }
+    "headline": "I build the platforms that keep India's biggest apps online.",
+    "sub": "Banking at Kotak, e-commerce at Meesho, travel at Traveloka — for eight years my job has been the same: when millions of people tap the app, everything underneath just works.",
+    "sceneCaption": "Live — this cluster loses a node every few seconds and repairs itself. That's my work, automated."
   },
+  "metrics": [
+    { "value": "₹7 Cr/yr", "label": "saved by replacing a vendor service mesh" },
+    { "value": "70 → 20 min", "label": "bank disaster-recovery time" },
+    { "value": "300+", "label": "services moved to Kubernetes" },
+    { "value": "3 mo → 1 wk", "label": "infrastructure delivery time" },
+    { "value": "13T+", "label": "datapoints monitored per day" }
+  ],
   "about": {
-    "bio": "I'm Namit — a platform engineer who has spent eight years turning fragile release nights into boring ones. I lead the Digital Platform Team for Mobile Banking 2.0 at Kotak Mahindra Bank: the clusters, the pipelines, the mesh, and the people who keep them healthy.",
-    "philosophy": [
-      {
-        "principle": "Automate yourself out of toil.",
-        "detail": "If a human did it twice, it's a script. If a script ran twice, it's a pipeline. The best on-call shift is the one where nothing pages you."
-      },
-      {
-        "principle": "You can't AI what you can't observe.",
-        "detail": "Every AIOps ambition dies without clean telemetry underneath it. Instrument first, correlate second, automate third."
-      }
+    "bio": [
+      "I'm Namit. If you've opened Kotak's mobile banking app or ordered on Meesho, my infrastructure carried that tap. I'm currently Deputy Vice President for SRE at Kotak Mahindra Bank, hand-picked by the CTO to rebuild the platform under Mobile Banking 2.0, leading a team of eight engineers.",
+      "I started as the first DevOps hire on teams that had nothing — no automation, no standards, no monitoring — and built the practice from scratch, three companies in a row. These days I spend as much time on AI as on infrastructure: I build systems where an AI does the 3 a.m. investigation, so humans don't have to."
     ],
-    "currentRole": {
-      "heading": "Digital Platform Team · Mobile Banking 2.0",
-      "teams": [
-        {
-          "name": "Release Engineering",
-          "desc": "CI/CD, GitOps, progressive delivery"
-        },
-        {
-          "name": "Infrastructure Engineering",
-          "desc": "EKS platform, service mesh, networking"
-        },
-        {
-          "name": "VACA / Vulnerability Mgmt",
-          "desc": "Scanning, patching cadence, posture"
-        },
-        {
-          "name": "Compliance",
-          "desc": "RBI-regulated change & audit controls"
-        },
-        {
-          "name": "SRE",
-          "desc": "SLOs, incident response, capacity"
-        }
-      ]
-    }
+    "focus": [
+      { "name": "Platform engineering", "desc": "Reusable building blocks so shipping infrastructure takes a week, not a quarter." },
+      { "name": "Reliability & disaster recovery", "desc": "Failovers that are rehearsed and timed — not promised in a document." },
+      { "name": "AI operations", "desc": "AI agents that investigate incidents and draft the fix before a human picks up the pager." },
+      { "name": "Cost optimization", "desc": "Same platform, smaller bill — 25–55% cuts at three companies." }
+    ]
   },
-  "skills": {
-    "nodes": [
-      {
-        "id": "aws",
-        "label": "AWS / EKS",
-        "group": "platform",
-        "level": "Expert",
-        "context": "Primary cloud since 2019. Designed and operate the EKS platform underneath Mobile Banking 2.0."
-      },
-      {
-        "id": "k8s",
-        "label": "Kubernetes",
-        "group": "platform",
-        "level": "Expert",
-        "context": "Multi-cluster production operations at bank scale — workload architecture, upgrades, hardening."
-      },
-      {
-        "id": "istio",
-        "label": "Istio",
-        "group": "mesh",
-        "level": "Expert",
-        "context": "Production service mesh with mTLS via AWS Private CA across banking microservices."
-      },
-      {
-        "id": "kong",
-        "label": "Kong",
-        "group": "mesh",
-        "level": "Advanced",
-        "context": "Dual-gateway ingress: separate internal and external traffic paths in front of the mesh."
-      },
-      {
-        "id": "terraform",
-        "label": "Terraform",
-        "group": "iac",
-        "level": "Expert",
-        "context": "Everything is a module. Cluster, mesh, and observability stacks are fully codified."
-      },
-      {
-        "id": "prometheus",
-        "label": "Prometheus",
-        "group": "observability",
-        "level": "Expert",
-        "context": "Metrics backbone — recording rules, federation, SLO burn-rate alerting."
-      },
-      {
-        "id": "grafana",
-        "label": "Grafana",
-        "group": "observability",
-        "level": "Expert",
-        "context": "Golden-signal dashboards per service; the single pane the war room actually uses."
-      },
-      {
-        "id": "jaeger",
-        "label": "Jaeger",
-        "group": "observability",
-        "level": "Advanced",
-        "context": "Distributed tracing across the mesh; latency archaeology during incidents."
-      },
-      {
-        "id": "kiali",
-        "label": "Kiali",
-        "group": "observability",
-        "level": "Advanced",
-        "context": "Mesh topology and traffic health — the map when a rollout goes sideways."
-      },
-      {
-        "id": "opensearch",
-        "label": "OpenSearch",
-        "group": "observability",
-        "level": "Advanced",
-        "context": "Centralized log store for the platform; lifecycle-managed indices at bank volume."
-      },
-      {
-        "id": "fluentbit",
-        "label": "Fluent Bit",
-        "group": "observability",
-        "level": "Advanced",
-        "context": "DaemonSet log pipeline feeding OpenSearch — parsing, enrichment, backpressure tuning."
-      },
-      {
-        "id": "argocd",
-        "label": "ArgoCD / GitOps",
-        "group": "delivery",
-        "level": "Expert",
-        "context": "Git is the source of truth. Drift is a bug. App-of-apps across environments."
-      },
-      {
-        "id": "python",
-        "label": "Python",
-        "group": "code",
-        "level": "Advanced",
-        "context": "Automation, operators, glue, and the LLM-agent prototypes in the AIOps roadmap."
-      },
-      {
-        "id": "aiops",
-        "label": "AIOps / LLM agents",
-        "group": "ai",
-        "level": "Advanced",
-        "context": "Authored a 12-month AI-infrastructure roadmap: alert-noise reduction, release risk scoring, SLO breach prediction."
-      },
-      {
-        "id": "drbcp",
-        "label": "DR / BCP",
-        "group": "resilience",
-        "level": "Expert",
-        "context": "DR architecture for RBI-regulated workloads — tested failovers, not paper exercises."
-      },
-      {
-        "id": "finops",
-        "label": "FinOps",
-        "group": "resilience",
-        "level": "Advanced",
-        "context": "Right-sizing, spot strategy, and showback for the platform's cloud spend."
-      }
-    ],
-    "edges": [
-      [
-        "aws",
-        "k8s"
+  "experience": [
+    {
+      "company": "Kotak Mahindra Bank",
+      "domain": "Banking · India's leading private bank",
+      "roles": [{ "title": "Deputy Vice President — SRE / DevOps", "period": "Mar 2024 — present" }],
+      "summary": "Hand-picked by the CTO to lead infrastructure for the bank's highest-priority project, Mobile Banking 2.0. Managing up to 8 engineers.",
+      "bullets": [
+        "Cut infrastructure delivery from 3 months to 1 week with reusable Terraform modules — every digital lending product launched on time because of it.",
+        "Led the migration from a vendor service mesh (Tetrate) to self-managed Istio across 7 production clusters, zero downtime — ₹7 Cr/year saved and no vendor lock-in.",
+        "Built Helios, an AI incident-response platform: when production breaks, it gathers the evidence and writes the root-cause analysis in minutes instead of hours.",
+        "Re-architected disaster recovery with automated failover — recovery time down from 70 to 20 minutes, proven in drills, for RBI-regulated workloads.",
+        "Cut cloud spend 25% (₹25 lakh/month) through capacity planning, right-sizing, and automation."
       ],
-      [
-        "k8s",
-        "istio"
+      "award": "Star Performer / MVP + Top Performer, two consecutive years"
+    },
+    {
+      "company": "Meesho",
+      "domain": "E-commerce · one of India's fastest-growing platforms",
+      "roles": [
+        { "title": "Lead SRE / DevSecOps", "period": "Jun 2023 — Mar 2024" },
+        { "title": "Lead DevOps Engineer", "period": "Feb 2022 — Jun 2023" },
+        { "title": "DevOps Engineer II", "period": "Apr 2021 — Jan 2022" }
       ],
-      [
-        "istio",
-        "kong"
+      "summary": "Joined as an engineer, left leading SRE and DevSecOps — building the platform practice from scratch along the way.",
+      "bullets": [
+        "Migrated 300+ services to Kubernetes with auto-healing and self-service infrastructure — teams shipped without waiting on an ops queue.",
+        "Led the observability transformation: a monitoring platform handling 13+ trillion datapoints a day.",
+        "Designed the WAF and firewall defenses (Cloudflare, Akamai) that blocked high-volume attacks during peak sale events.",
+        "Introduced org-wide change management: audit logging, release validation gates, and rollback-aware CI/CD."
       ],
-      [
-        "istio",
-        "kiali"
+      "award": "Act As An Owner award"
+    },
+    {
+      "company": "Traveloka",
+      "domain": "Travel tech · Southeast Asia's leading travel platform",
+      "roles": [{ "title": "DevOps Engineer", "period": "Apr 2019 — Apr 2021" }],
+      "summary": "Cloud infrastructure across regional engineering teams.",
+      "bullets": [
+        "Reduced infrastructure costs by 55% through reservation planning, container migration, and auto-scaling.",
+        "Built the AWS multi-account strategy and executed a zero-downtime migration onto it; rolled out infrastructure-as-code across regional teams."
       ],
-      [
-        "istio",
-        "jaeger"
-      ],
-      [
-        "k8s",
-        "argocd"
-      ],
-      [
-        "terraform",
-        "aws"
-      ],
-      [
-        "terraform",
-        "k8s"
-      ],
-      [
-        "prometheus",
-        "grafana"
-      ],
-      [
-        "prometheus",
-        "k8s"
-      ],
-      [
-        "fluentbit",
-        "opensearch"
-      ],
-      [
-        "fluentbit",
-        "k8s"
-      ],
-      [
-        "aiops",
-        "prometheus"
-      ],
-      [
-        "aiops",
-        "python"
-      ],
-      [
-        "aiops",
-        "opensearch"
-      ],
-      [
-        "drbcp",
-        "aws"
-      ],
-      [
-        "finops",
-        "aws"
-      ],
-      [
-        "python",
-        "k8s"
-      ],
-      [
-        "grafana",
-        "kiali"
-      ],
-      [
-        "argocd",
-        "istio"
-      ],
-      [
-        "jaeger",
-        "opensearch"
-      ],
-      [
-        "drbcp",
-        "k8s"
+      "award": "Cost Reduction Superhero award"
+    },
+    {
+      "company": "Algorythma (Swoo)",
+      "domain": "Real-time gaming & live streaming",
+      "roles": [{ "title": "DevOps Engineer", "period": "Aug 2018 — Apr 2019" }],
+      "summary": "First job: infrastructure for a live-streaming gaming app, where lag is the product failing.",
+      "bullets": [
+        "Built scalable infrastructure for real-time gaming and media streaming, with Prometheus and Grafana monitoring and automated backup workflows."
       ]
-    ],
-    "groups": {
-      "platform": "Platform",
-      "mesh": "Traffic & Mesh",
-      "iac": "Infra as Code",
-      "observability": "Observability",
-      "delivery": "Delivery",
-      "code": "Code",
-      "ai": "AI / AIOps",
-      "resilience": "Resilience & Cost"
-    }
-  },
-  "projects": [
-    {
-      "id": "MSN-01",
-      "title": "Zero-trust service mesh for a bank",
-      "stack": [
-        "Istio",
-        "AWS PCA",
-        "Kong",
-        "EKS",
-        "mTLS"
-      ],
-      "problem": "East–west traffic between banking microservices was unencrypted and invisible, and a single shared ingress mixed internal and external traffic paths — unacceptable for a regulated workload.",
-      "action": "Designed and shipped a production Istio service mesh on EKS with mTLS anchored to AWS Private CA, fronted by a Kong dual-gateway ingress that hard-separates internal and external traffic.",
-      "impact": "100% of service-to-service traffic now rides mTLS with automated cert rotation. TODO: services onboarded, p99 latency overhead, cert-rotation incidents (zero so far)."
-    },
-    {
-      "id": "MSN-02",
-      "title": "Centralized logging pipeline",
-      "stack": [
-        "Fluent Bit",
-        "OpenSearch",
-        "EKS"
-      ],
-      "problem": "Logs lived and died on individual nodes. Debugging a cross-service failure meant kubectl-exec archaeology across dozens of pods under incident pressure.",
-      "action": "Rolled out a Fluent Bit DaemonSet pipeline into OpenSearch — structured parsing, Kubernetes metadata enrichment, index lifecycle management sized for bank-scale volume.",
-      "impact": "One query now answers what used to take an hour of pod spelunking. TODO: GB/day ingested, MTTR delta, retention window."
-    },
-    {
-      "id": "MSN-03",
-      "title": "12-month AIOps roadmap for a regulated bank",
-      "stack": [
-        "LLM agents",
-        "Python",
-        "Prometheus",
-        "OpenSearch"
-      ],
-      "problem": "Alert volume outgrew human triage, and release risk was judged by gut feel — in an environment where a bad call is a regulatory event, not just a bad day.",
-      "action": "Authored the bank's 12-month AI-infrastructure roadmap: alert-noise reduction via correlation, ML-scored release risk gates in the pipeline, and predictive SLO-breach detection on golden signals.",
-      "impact": "Roadmap approved and funded; first phase in flight. TODO: % alert reduction in pilot, releases scored, prediction lead-time."
-    },
-    {
-      "id": "MSN-04",
-      "title": "Full observability stack rollout",
-      "stack": [
-        "Prometheus",
-        "Grafana",
-        "Jaeger",
-        "Kiali"
-      ],
-      "problem": "Every team had its own half-configured dashboards and nobody trusted any of them. Incidents began with an argument about whose graph was right.",
-      "action": "Stood up a unified stack — Prometheus metrics with SLO burn-rate alerts, golden-signal Grafana dashboards per service, Jaeger tracing through the mesh, Kiali for topology.",
-      "impact": "One agreed-upon picture of production. War rooms start with data, not debate. TODO: services covered, alert precision before/after."
-    },
-    {
-      "id": "MSN-05",
-      "title": "DR/BCP for RBI-regulated workloads",
-      "stack": [
-        "AWS",
-        "Multi-region",
-        "RTO/RPO",
-        "Chaos drills"
-      ],
-      "problem": "Regulatory DR requirements demanded provable recovery — not a document that claims failover works, but a failover that actually has.",
-      "action": "Architected the DR/BCP posture for the platform's banking workloads: multi-region topology, data replication strategy, runbooked failover, and scheduled game-day drills.",
-      "impact": "Recovery is rehearsed, timed, and evidenced for audit. TODO: measured RTO/RPO, drill cadence, last failover duration."
     }
   ],
+  "projects": [
+    {
+      "title": "Helios — AI incident responder",
+      "tag": "AI × Infrastructure · Kotak",
+      "desc": "When a banking system breaks, Helios pulls the alerts, logs, and metrics from the ten minutes around the failure and writes the root-cause analysis itself — before an engineer has finished logging in.",
+      "impact": "Incident investigation: hours → minutes",
+      "stack": ["MCP", "LLM agents", "PagerDuty", "OpenSearch", "Mimir"]
+    },
+    {
+      "title": "AI-powered vulnerability remediation",
+      "tag": "AI × Security · Kotak",
+      "desc": "A dashboard that finds security vulnerabilities, files the ticket, and writes developer-specific fix instructions using Claude — replacing a quarterly report nobody read in time.",
+      "impact": "3-month report cycles → same-day fixes",
+      "stack": ["Prisma Cloud", "Claude / Anthropic", "JIRA automation"]
+    },
+    {
+      "title": "Zero-downtime service mesh migration",
+      "tag": "Platform · Kotak",
+      "desc": "Moved 7 production banking clusters off a commercial service mesh onto self-managed Istio — with regulator-grade change approval and not a second of downtime.",
+      "impact": "₹7 Cr/year saved · vendor independence",
+      "stack": ["Istio", "EKS", "mTLS / AWS PCA", "Kong"]
+    },
+    {
+      "title": "Disaster recovery, rehearsed",
+      "tag": "Reliability · Kotak",
+      "desc": "Automated Kubernetes failover for RBI-regulated banking workloads — recovery that is drilled, timed, and evidenced for audit, not promised on paper.",
+      "impact": "Recovery time: 70 → 20 minutes",
+      "stack": ["AWS", "Multi-region", "Terraform", "Chaos drills"]
+    },
+    {
+      "title": "AI video content engine",
+      "tag": "Side project",
+      "desc": "A multi-agent pipeline that researches, scripts, voices, and edits faceless Hinglish YouTube videos end to end — no human in the loop after the topic is chosen.",
+      "impact": "Fully automated channel pipeline",
+      "stack": ["LangGraph", "HeyGen", "Python"]
+    },
+    {
+      "title": "n8n AI workflow automations",
+      "tag": "Side project",
+      "desc": "Client-facing AI automation workflows for enterprise use cases, on both cloud and self-hosted n8n — plus a Next.js internal hub my team at Kotak runs its operations on.",
+      "impact": "In production for real clients & my own team",
+      "stack": ["n8n", "LLM APIs", "Next.js", "TypeScript"]
+    }
+  ],
+  "skills": [
+    { "group": "Cloud", "items": ["AWS (EKS, ECS, EC2, IAM, VPC)", "GCP (GKE)", "Hybrid cloud ↔ on-prem"] },
+    { "group": "Kubernetes & mesh", "items": ["Kubernetes", "Istio (self-managed)", "Kong Gateway", "Helm", "ArgoCD"] },
+    { "group": "Infra as code & CI/CD", "items": ["Terraform (modular)", "Ansible", "Jenkins", "Azure DevOps", "GitOps"] },
+    { "group": "Observability", "items": ["Prometheus", "Grafana", "VictoriaMetrics", "OpenSearch", "Mimir", "Jaeger", "PagerDuty"] },
+    { "group": "Security", "items": ["Prisma Cloud", "WAF (Cloudflare, Akamai)", "mTLS (AWS PCA)", "DevSecOps"] },
+    { "group": "AI & AIOps", "items": ["LLM agents", "MCP", "LangGraph", "n8n", "Claude Code", "Cursor"] },
+    { "group": "Leadership", "items": ["Team of 8", "CTO-level stakeholder management", "Architecture review boards", "Mentoring"] }
+  ],
+  "education": {
+    "degree": "B.E. Computer Science",
+    "school": "R.V. College of Engineering, Bengaluru",
+    "period": "2014 — 2018"
+  },
   "contact": {
     "formAction": "https://formspree.io/f/TODO_FORM_ID",
-    "note": "Evaluating me for a Principal SRE, Platform Architect, or engineering-management role? Open a channel — I acknowledge fast."
+    "note": "Hiring for a Principal, Staff, or Platform Architect role — or want to talk AI operations? Send a message; I reply within a day."
   }
 }

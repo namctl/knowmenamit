@@ -3,83 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Namit Tiwari — Site Reliability Architect</title>
-  <meta name="description" content="Namit Tiwari — Site Reliability Architect. Eight years building and running banking-grade platforms: Kubernetes, service mesh, observability, GitOps, DR, and AIOps for Kotak's Mobile Banking 2.0.">
+  <title>Namit Tiwari — Principal Infrastructure & Reliability Engineer</title>
+  <meta name="description" content="Namit Tiwari — Principal-level infrastructure & reliability engineer. Eight years building the platforms behind Kotak Mahindra Bank, Meesho, and Traveloka: Kubernetes, service mesh, observability, disaster recovery, and AI-driven operations.">
   <link rel="canonical" href="https://knowmenamit.com/">
-  <meta property="og:title" content="Namit Tiwari — Site Reliability Architect">
-  <meta property="og:description" content="A 3D flight through an orbital station. SRE & platform architecture: Istio, EKS, observability, GitOps, DR/BCP, AIOps.">
+  <meta property="og:title" content="Namit Tiwari — Principal Infrastructure & Reliability Engineer">
+  <meta property="og:description" content="I build the platforms that keep India's biggest apps online. Kotak · Meesho · Traveloka. Kubernetes, service mesh, DR, AIOps.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://knowmenamit.com/">
   <meta property="og:image" content="https://knowmenamit.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Namit Tiwari — Site Reliability Architect">
-  <meta name="twitter:description" content="A 3D flight through an orbital station.">
+  <meta name="twitter:title" content="Namit Tiwari — Principal Infrastructure & Reliability Engineer">
+  <meta name="twitter:description" content="I build the platforms that keep India's biggest apps online.">
   <meta name="twitter:image" content="https://knowmenamit.com/og.png">
-  <meta name="theme-color" content="#060B16">
+  <meta name="theme-color" content="#0B0F14">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <!--inject:jsonld-->
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="trail" aria-hidden="true"></div>
-
-  <header id="hero" class="section section-hero" data-ns="deck/mission-control" data-idx="0">
-    <div class="section-inner">
-      <!--inject:hero-->
-      <p class="scroll-hint" aria-hidden="true">▼ scroll to begin approach</p>
-    </div>
+  <header class="topbar">
+    <nav class="topnav" aria-label="Site">
+      <a class="brand" href="#top">NT<span class="brand-dot" aria-hidden="true"></span></a>
+      <ul class="topnav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-small btn-ghost topnav-cta" href="/Namit_Tiwari_Resume.pdf" download>Résumé</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section id="about" class="section section-about" data-ns="deck/crew" data-idx="1" aria-labelledby="h-about">
+    <section id="top" class="hero" aria-label="Introduction">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <!--inject:hero-->
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <canvas id="scene"></canvas>
+          <svg class="scene-fallback" viewBox="0 0 320 240" role="img" aria-hidden="true">
+            <g class="sf-links" stroke-width="1">
+              <path d="M60 60 L160 40 L260 70 M60 60 L110 130 L160 40 M110 130 L210 150 L260 70 M110 130 L60 190 M210 150 L160 220 L60 190 M210 150 L270 200"/>
+            </g>
+            <g class="sf-nodes">
+              <circle cx="60" cy="60" r="7"/><circle cx="160" cy="40" r="7"/><circle cx="260" cy="70" r="7"/>
+              <circle cx="110" cy="130" r="9"/><circle cx="210" cy="150" r="9"/>
+              <circle cx="60" cy="190" r="7"/><circle cx="160" cy="220" r="7"/><circle cx="270" cy="200" r="7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="metrics-band">
+        <!--inject:metrics-->
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="h-about">
       <div class="section-inner">
-        <p class="eyebrow" aria-hidden="true">deck/crew</p>
-        <h2 id="h-about">Crew Module</h2>
-        <div class="panel-grid">
+        <p class="section-label">01 · About</p>
+        <h2 id="h-about">The short version</h2>
+        <div class="about-grid">
           <!--inject:about-->
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section section-skills" data-ns="sys/instruments" data-idx="2" aria-labelledby="h-skills">
+    <section id="experience" class="section" aria-labelledby="h-experience">
       <div class="section-inner">
-        <p class="eyebrow" aria-hidden="true">sys/instruments</p>
-        <h2 id="h-skills">The Constellation</h2>
-        <p class="section-lede">Every instrument here is wired to the others the way it is in production. Hover to trace the links; click to pin one.</p>
-        <div class="skills-rail">
-          <!--inject:skills-->
-        </div>
+        <p class="section-label">02 · Experience</p>
+        <h2 id="h-experience">Eight years, four companies</h2>
+        <!--inject:experience-->
       </div>
     </section>
 
-    <section id="projects" class="section section-projects" data-ns="log/missions" data-idx="3" aria-labelledby="h-projects">
+    <section id="projects" class="section" aria-labelledby="h-projects">
       <div class="section-inner">
-        <p class="eyebrow" aria-hidden="true">log/missions</p>
-        <h2 id="h-projects">Mission Log</h2>
-        <p class="section-lede">Written the way debriefs are: situation, maneuver, outcome. Numbers marked <mark class="todo">TODO:</mark> are being declassified from war-room notes.</p>
-      </div>
-      <div class="pm-track">
+        <p class="section-label">03 · Projects</p>
+        <h2 id="h-projects">Things I've built</h2>
+        <p class="section-lede">Work projects and side projects — each one explained the way I'd explain it to a friend, not a hiring panel.</p>
         <!--inject:projects-->
       </div>
     </section>
 
-    <section id="blog" class="section section-blog" data-ns="log/flight" data-idx="4" aria-labelledby="h-blog">
+    <section id="skills" class="section" aria-labelledby="h-skills">
       <div class="section-inner">
-        <p class="eyebrow" aria-hidden="true">log/flight</p>
-        <h2 id="h-blog">Flight Logs</h2>
+        <p class="section-label">04 · Skills</p>
+        <h2 id="h-skills">Tools of the trade</h2>
+        <!--inject:skills-->
+      </div>
+    </section>
+
+    <section id="blog" class="section" aria-labelledby="h-blog">
+      <div class="section-inner">
+        <p class="section-label">05 · Blog</p>
+        <h2 id="h-blog">Notes from production</h2>
+        <p class="section-lede">Real problems from real systems, written up after the pager stops.</p>
         <!--inject:blog-->
       </div>
     </section>
 
-    <section id="contact" class="section section-contact" data-ns="comms/hail" data-idx="5" aria-labelledby="h-contact">
+    <section id="contact" class="section" aria-labelledby="h-contact">
       <div class="section-inner">
-        <p class="eyebrow" aria-hidden="true">comms/hail</p>
-        <h2 id="h-contact">Hail the Station</h2>
+        <p class="section-label">06 · Contact</p>
+        <h2 id="h-contact">Say hello</h2>
         <div class="contact-grid">
           <!--inject:contact-->
         </div>
@@ -88,31 +121,7 @@
   </main>
 
   <footer class="site-footer">
-    <pre class="footer-curl" aria-label="curl easter egg"><span class="prompt">$</span> curl -X POST https://knowmenamit.com/v1/hail
-<span class="ok">HTTP/2 200</span>
-{"status":"<span class="ok">in_orbit</span>","roles":["principal-sre","platform-architect","eng-manager"],"ack_latency":"&lt;24h"}</pre>
-    <p class="footer-line">© 2026 Namit Tiwari · built by an SRE, so it ships with flight logs · <a href="/sitemap.xml">sitemap</a></p>
+    <p>© 2026 Namit Tiwari · knowmenamit.com · <a href="/sitemap.xml">sitemap</a></p>
   </footer>
-
-  <nav id="hud" aria-label="Sections">
-    <div class="hud-feed" data-feed aria-hidden="true"></div>
-    <div class="hud-bar">
-      <span class="ok-dot" aria-hidden="true"></span>
-      <span class="hud-item hud-cluster">stn/knowmenamit · low orbit</span>
-      <button class="hud-ns" data-ns-btn aria-expanded="false" aria-controls="hud-menu"><span data-ns-label>deck/mission-control</span> ▴</button>
-      <span class="hud-item hud-rollout" aria-hidden="true">approach <span data-rollout>0%</span> <span class="hud-meter" data-rollout-bar>░░░░░░░░░░</span> <span data-rollout-n>1/6</span></span>
-      <span class="hud-spacer"></span>
-      <span class="hud-item hud-fps" aria-hidden="true">fps <span data-fps>—</span></span>
-      <span class="hud-item hud-up" aria-hidden="true">T+ <span data-uptime-hud>8.0y</span></span>
-    </div>
-    <ul id="hud-menu" class="hud-menu" data-ns-menu hidden>
-      <li><a href="#hero">deck/mission-control — approach</a></li>
-      <li><a href="#about">deck/crew — crew module</a></li>
-      <li><a href="#skills">sys/instruments — constellation</a></li>
-      <li><a href="#projects">log/missions — debriefs</a></li>
-      <li><a href="#blog">log/flight — entries</a></li>
-      <li><a href="#contact">comms/hail — contact</a></li>
-    </ul>
-  </nav>
 </body>
 </html>

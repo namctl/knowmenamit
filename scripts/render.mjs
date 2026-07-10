@@ -28,116 +28,125 @@ export function loadPosts() {
     .sort((a, b) => new Date(b.date) - new Date(a.date))
 }
 
-const fmtDate = (d) => new Date(d).toISOString().slice(0, 10)
+const fmtDate = (d) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const isoDate = (d) => new Date(d).toISOString().slice(0, 10)
+// sev survives from v1 front-matter: 1 = deep dive, 3 = quick read
+const postKind = (sev) => (sev <= 1 ? 'Deep dive' : sev === 2 ? 'Field notes' : 'Quick read')
 
 // ---------- section templates ----------
 
 function heroHtml(p) {
-  const r = p.hero.manifestRow
-  const pad = (s, n) => esc(s) + ' '.repeat(Math.max(1, n - s.length))
   return `
-<div class="term" role="group" aria-label="Mission console introduction">
-  <div class="term-titlebar" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span>namit@mission-control:~</div>
-  <div class="term-body">
-    <p class="term-line"><span class="prompt" aria-hidden="true">$</span> <span class="cmd" data-type>whoami</span></p>
-    <h1 class="term-name">${esc(p.name)} <span class="accent">— ${esc(p.title)}</span></h1>
-    <p class="term-line"><span class="prompt" aria-hidden="true">$</span> <span class="cmd" data-type>telemetry crew/namit --wide</span></p>
-    <pre class="term-table" tabindex="-1">${pad('CALLSIGN', 10)}${pad('ROLE', 28)}${pad('STATION', 22)}${pad('T+', 5)}STATUS
-${pad(r.callsign, 10)}${pad(r.role, 28)}${pad(r.station, 22)}${pad(r.missionTime, 5)}<span class="ok">${esc(r.status)}</span></pre>
-    <p class="term-summary">${esc(p.summary)}</p>
-  </div>
+<p class="hero-eyebrow">${esc(p.name)} · ${esc(p.location)}</p>
+<h1 class="hero-headline">${esc(p.hero.headline)}</h1>
+<p class="hero-sub">${esc(p.hero.sub)}</p>
+<div class="hero-ctas">
+  <a class="btn btn-primary" href="#experience">See my work</a>
+  <a class="btn btn-ghost" href="${esc(p.resumeFile)}" download>Download résumé</a>
 </div>
-<p class="uptime-badge"><span class="ok-dot" aria-hidden="true"></span>99.99% availability · <span data-uptime>8.0</span> years on mission</p>`
+<p class="hero-caption" data-scene-caption hidden><span class="live-dot" aria-hidden="true"></span>${esc(p.hero.sceneCaption)} <span class="heal-count" data-heal-count></span></p>`
+}
+
+function metricsHtml(p) {
+  return `
+<ul class="metrics" role="list" aria-label="Career impact numbers">
+  ${p.metrics.map((m) => `<li class="metric"><span class="metric-value">${esc(m.value)}</span><span class="metric-label">${esc(m.label)}</span></li>`).join('\n  ')}
+</ul>`
 }
 
 function aboutHtml(p) {
-  const a = p.about
   return `
-<article class="panel">
-  <h3 class="panel-title">$ cat /crew/namit/bio</h3>
-  <p>${esc(a.bio)}</p>
-</article>
-<article class="panel">
-  <h3 class="panel-title">${esc(a.currentRole.heading)}</h3>
-  <dl class="teams">
-    ${a.currentRole.teams.map((t) => `<div class="team"><dt>${esc(t.name)}</dt><dd>${esc(t.desc)}</dd></div>`).join('\n    ')}
-  </dl>
-</article>
-<article class="panel panel-philosophy">
-  <h3 class="panel-title">operating principles</h3>
-  ${a.philosophy.map((ph) => `<blockquote><p class="principle">${esc(ph.principle)}</p><p class="principle-detail">${esc(ph.detail)}</p></blockquote>`).join('\n  ')}
-</article>`
+<div class="about-bio">
+  ${p.about.bio.map((para) => `<p>${esc(para)}</p>`).join('\n  ')}
+</div>
+<ul class="focus-grid" role="list">
+  ${p.about.focus.map((f) => `<li class="focus-card"><h3>${esc(f.name)}</h3><p>${esc(f.desc)}</p></li>`).join('\n  ')}
+</ul>`
 }
 
-function skillsHtml(p) {
-  const groups = {}
-  for (const n of p.skills.nodes) (groups[n.group] ||= []).push(n)
+function experienceHtml(p) {
   return `
-<div class="skill-scroll">
-${Object.entries(groups).map(([g, nodes]) => `
-<div class="skill-group">
-  <h3 class="skill-group-title">${esc(p.skills.groups[g] || g)}</h3>
-  <ul class="skill-list" role="list">
-    ${nodes.map((n) => `<li><button class="skill-btn" data-skill="${esc(n.id)}" aria-pressed="false" aria-describedby="skd-${esc(n.id)}">${esc(n.label)}<span class="skill-level">${esc(n.level)}</span></button><span class="visually-hidden" id="skd-${esc(n.id)}">${esc(n.context)}</span></li>`).join('\n    ')}
-  </ul>
-</div>`).join('')}
-</div>
-<div class="skill-detail" data-skill-detail hidden>
-  <p class="skill-detail-head"><span data-sd-label></span> <span class="skill-level" data-sd-level></span></p>
-  <p class="skill-detail-body" data-sd-context></p>
-</div>`
+<ol class="xp-list" role="list">
+${p.experience.map((x) => `
+  <li class="xp">
+    <div class="xp-when"><span class="xp-period">${esc(x.roles[x.roles.length - 1].period.split(' — ')[0])} — ${esc(x.roles[0].period.split(' — ')[1])}</span></div>
+    <div class="xp-body">
+      <h3 class="xp-company">${esc(x.company)}</h3>
+      <p class="xp-domain">${esc(x.domain)}</p>
+      <ul class="xp-roles" role="list">
+        ${x.roles.map((r) => `<li><span class="xp-role">${esc(r.title)}</span><span class="xp-role-period">${esc(r.period)}</span></li>`).join('\n        ')}
+      </ul>
+      <p class="xp-summary">${esc(x.summary)}</p>
+      <ul class="xp-bullets">
+        ${x.bullets.map((b) => `<li>${esc(b)}</li>`).join('\n        ')}
+      </ul>
+      ${x.award ? `<p class="xp-award">🏆 ${esc(x.award)}</p>` : ''}
+    </div>
+  </li>`).join('\n')}
+</ol>
+<p class="xp-edu">🎓 ${esc(p.education.degree)} — ${esc(p.education.school)} (${esc(p.education.period)})</p>`
 }
 
 function projectsHtml(p) {
-  const todoMark = (s) => esc(s).replace(/TODO:/g, '<mark class="todo">TODO:</mark>')
-  return p.projects.map((pr, i) => `
-<div class="pm-slot${i % 2 ? ' pm-right' : ''}">
-  <article class="pm-card" aria-labelledby="pm-${esc(pr.id)}">
-    <header class="pm-head">
-      <span class="pm-id">${esc(pr.id)}</span>
-      <h3 id="pm-${esc(pr.id)}" class="pm-title">${esc(pr.title)}</h3>
-      <ul class="pm-stack" role="list">${pr.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    </header>
-    <div class="pm-section"><h4>Situation</h4><p>${esc(pr.problem)}</p></div>
-    <div class="pm-section"><h4>Maneuver</h4><p>${esc(pr.action)}</p></div>
-    <div class="pm-section pm-impact"><h4>Outcome</h4><p>${todoMark(pr.impact)}</p></div>
-  </article>
-</div>`).join('\n')
+  return `
+<ul class="proj-grid" role="list">
+${p.projects.map((pr) => `
+  <li class="proj-card">
+    <p class="proj-tag">${esc(pr.tag)}</p>
+    <h3 class="proj-title">${esc(pr.title)}</h3>
+    <p class="proj-desc">${esc(pr.desc)}</p>
+    <p class="proj-impact">${esc(pr.impact)}</p>
+    <ul class="proj-stack" role="list">${pr.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+  </li>`).join('\n')}
+</ul>`
+}
+
+function skillsHtml(p) {
+  return `
+<div class="skill-groups">
+${p.skills.map((g) => `
+  <div class="skill-group">
+    <h3 class="skill-group-name">${esc(g.group)}</h3>
+    <ul class="skill-chips" role="list">${g.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+  </div>`).join('\n')}
+</div>`
 }
 
 function blogHtml(posts) {
+  if (!posts.length) return '<p class="blog-empty">First post is on its way.</p>'
   return `
-<ol class="runbook-list" role="list">
+<ol class="post-list" role="list">
   ${posts.map((post) => `
-  <li class="runbook">
-    <a class="runbook-link" href="/blog/${esc(post.slug)}/">
-      <span class="sev sev-${post.sev}">SEV-${post.sev}</span>
-      <span class="runbook-main">
-        <span class="runbook-title">${esc(post.title)}</span>
-        <span class="runbook-summary">${esc(post.summary)}</span>
+  <li class="post">
+    <a class="post-link" href="/blog/${esc(post.slug)}/">
+      <span class="post-main">
+        <span class="post-kind">${postKind(post.sev ?? 3)}</span>
+        <span class="post-title">${esc(post.title)}</span>
+        <span class="post-summary">${esc(post.summary)}</span>
       </span>
-      <span class="runbook-meta"><time datetime="${fmtDate(post.date)}">${fmtDate(post.date)}</time> · ${post.readTime} min</span>
+      <span class="post-meta"><time datetime="${isoDate(post.date)}">${fmtDate(post.date)}</time> · ${post.readTime} min read</span>
     </a>
   </li>`).join('\n')}
-</ol>
-<p class="runbook-note">SEV-1 = deep dive · SEV-3 = quick pass. Flight logs are written after the pager stops.</p>`
+</ol>`
 }
 
 function contactHtml(p) {
   const l = p.links
   return `
 <p class="contact-note">${esc(p.contact.note)}</p>
-<form class="hail-form" method="POST" action="${esc(p.contact.formAction)}" data-mailto="${esc(l.email)}">
-  <div class="field"><label for="f-name">callsign</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
-  <div class="field"><label for="f-email">return channel</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-  <div class="field"><label for="f-msg">transmission</label><textarea id="f-msg" name="message" rows="5" required placeholder="Role, team, and what you'd like to talk about…"></textarea></div>
-  <button class="btn-transmit" type="submit">▲ Transmit hail</button>
+<form class="contact-form" method="POST" action="${esc(p.contact.formAction)}" data-mailto="${esc(l.email)}">
+  <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></div>
+  <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
+  <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required placeholder="Role, team, and what you'd like to talk about…"></textarea></div>
+  <button class="btn btn-primary" type="submit">Send message</button>
   <p class="form-status" role="status" data-form-status></p>
 </form>
 <ul class="contact-links" role="list">
-  <li><a href="${esc(l.linkedin)}" rel="me noopener" target="_blank">linkedin/namit-tiwari-devops</a></li>
-  <li><a href="${esc(l.github)}" rel="me noopener" target="_blank">github/namctl</a></li>
   <li><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></li>
+  <li><a href="${esc(l.linkedin)}" rel="me noopener" target="_blank">LinkedIn</a></li>
+  <li><a href="${esc(l.github)}" rel="me noopener" target="_blank">GitHub</a></li>
+  <li><a href="${esc(p.resumeFile)}" download>Résumé (PDF)</a></li>
 </ul>`
 }
 
@@ -152,7 +161,7 @@ function jsonLd(p) {
     url: SITE,
     email: `mailto:${p.links.email}`,
     sameAs: [p.links.linkedin, p.links.github],
-    knowsAbout: p.skills.nodes.map((n) => n.label),
+    knowsAbout: p.skills.flatMap((g) => g.items),
   })
 }
 
@@ -163,9 +172,11 @@ export function renderIndex(html) {
   const posts = loadPosts()
   const slots = {
     hero: heroHtml(p),
+    metrics: metricsHtml(p),
     about: aboutHtml(p),
-    skills: skillsHtml(p),
+    experience: experienceHtml(p),
     projects: projectsHtml(p),
+    skills: skillsHtml(p),
     blog: blogHtml(posts),
     contact: contactHtml(p),
     jsonld: `<script type="application/ld+json">${jsonLd(p)}</script>`,
@@ -189,17 +200,18 @@ function blogPageHtml(post, p) {
 <meta property="og:url" content="${SITE}/blog/${esc(post.slug)}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
-<nav class="rb-nav"><a href="/#blog">← flight logs</a><span class="rb-cluster">stn/knowmenamit · low orbit</span></nav>
-<main class="rb-page">
-  <p class="rb-meta"><span class="sev sev-${post.sev}">SEV-${post.sev}</span> <time datetime="${fmtDate(post.date)}">${fmtDate(post.date)}</time> · ${post.readTime} min read</p>
+<nav class="post-nav"><a href="/#blog">← All posts</a><span class="post-nav-name"><a href="/">${esc(p.name)}</a></span></nav>
+<main class="post-page">
+  <p class="post-page-meta"><span class="post-kind">${postKind(post.sev ?? 3)}</span> <time datetime="${isoDate(post.date)}">${fmtDate(post.date)}</time> · ${post.readTime} min read</p>
   <h1>${esc(post.title)}</h1>
-  <article class="rb-body">
+  <article class="post-body">
 ${post.html}
   </article>
-  <footer class="rb-footer"><a href="/#blog">← all flight logs</a> · <a href="/#contact">hail the station</a></footer>
+  <footer class="post-footer"><a href="/#blog">← All posts</a> · <a href="/#contact">Get in touch</a></footer>
 </main>
 </body>
 </html>`

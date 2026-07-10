@@ -1,9 +1,9 @@
 {
   "name": "knowmenamit",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "knowmenamit.com — Namit Tiwari, Site Reliability Architect. A 3D flight through an orbital station.",
+  "description": "knowmenamit.com — Namit Tiwari, Principal Infrastructure & Reliability Engineer. Plain-English portfolio with a self-healing 3D cluster hero.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,7 +12,6 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^5.2.5",
     "@fontsource-variable/jetbrains-mono": "^5.2.5",
-    "gsap": "^3.12.7",
     "three": "^0.177.0"
   },
   "devDependencies": {
